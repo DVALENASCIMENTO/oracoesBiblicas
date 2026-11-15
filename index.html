@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#101d35">
+  <meta name="description" content="Orações Bíblicas — Ministério Atalaia. Uma biblioteca de orações fundamentadas na Palavra de Deus.">
+
+  <title>Orações Bíblicas | Ministério Atalaia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container header-content">
+
+      <a href="#" class="brand">
+        <span class="brand-symbol">✦</span>
+        <span>
+          <strong>MINISTÉRIO ATALAIA</strong>
+          <small>PROCLAMANDO A VERDADE. FORMANDO DISCÍPULOS.</small>
+        </span>
+      </a>
+
+      <nav class="navigation">
+        <a href="#inicio">Início</a>
+        <a href="#biblioteca">Orações</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="inicio">
+      <div class="hero-overlay"></div>
+
+      <div class="container hero-content">
+        <span class="eyebrow">MINISTÉRIO ATALAIA APRESENTA</span>
+
+        <h1>Orações <em>Bíblicas</em></h1>
+
+        <p>
+          Uma jornada de fé, comunhão e intimidade com Deus,
+          fundamentada nas Escrituras Sagradas.
+        </p>
+
+        <a href="#biblioteca" class="primary-button">
+          Explorar orações <span>→</span>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="featured-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">MOMENTO DE ORAÇÃO</span>
+          <h2>Ore com a Palavra</h2>
+          <p>Reserve alguns minutos para fortalecer sua comunhão com Deus.</p>
+        </div>
+
+        <article class="featured-card">
+
+          <div class="featured-info">
+            <span class="featured-label">ORAÇÃO EM DESTAQUE</span>
+
+            <h3>O Pai Nosso</h3>
+
+            <p class="reference">Mateus 6:9–13</p>
+
+            <p>
+              A oração ensinada por Jesus Cristo, um modelo de adoração,
+              submissão, dependência e confiança no Pai.
+            </p>
+
+            <a href="flipbooks/pai-nosso.html" class="text-link">
+              Estudar esta oração →
+            </a>
+          </div>
+
+          <div class="audio-player">
+
+            <div class="audio-header">
+              <span class="audio-icon">♫</span>
+              <div>
+                <strong>Ouça a oração</strong>
+                <small>Gravação do Ministério Atalaia</small>
+              </div>
+            </div>
+
+            <audio id="mainAudio" preload="metadata">
+              <source src="audios/pai-nosso.mp3" type="audio/mpeg">
+              Seu navegador não suporta áudio.
+            </audio>
+
+            <div class="player-controls">
+
+              <button id="playButton" class="play-button" aria-label="Reproduzir áudio">
+                ▶
+              </button>
+
+              <div class="player-timeline">
+
+                <div class="time-row">
+                  <span id="currentTime">00:00</span>
+                  <span id="duration">00:00</span>
+                </div>
+
+                <input
+                  type="range"
+                  id="progressBar"
+                  min="0"
+                  max="100"
+                  value="0"
+                  aria-label="Progresso do áudio"
+                >
+
+              </div>
+
+            </div>
+
+            <div class="volume-control">
+              <span>Volume</span>
+              <input
+                type="range"
+                id="volumeBar"
+                min="0"
+                max="1"
+                step="0.01"
+                value="1"
+                aria-label="Volume"
+              >
+            </div>
+
+            <p id="audioStatus" class="audio-status">
+              Pronto para ouvir
+            </p>
+
+          </div>
+
+        </article>
+
+      </div>
+    </section>
+
+    <section class="library-section" id="biblioteca">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">BIBLIOTECA ESPIRITUAL</span>
+          <h2>Biblioteca de Orações</h2>
+          <p>Encontre orações organizadas por temas e referências bíblicas.</p>
+        </div>
+
+        <div class="search-area">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Pesquisar oração, tema ou referência bíblica..."
+            aria-label="Pesquisar orações"
+          >
+        </div>
+
+        <div class="category-filters" id="categoryFilters">
+          <button class="filter-button active" data-category="Todas">
+            Todas
+          </button>
+          <button class="filter-button" data-category="Orações Fundamentais">
+            Fundamentais
+          </button>
+          <button class="filter-button" data-category="Salmos">
+            Salmos
+          </button>
+          <button class="filter-button" data-category="Batalha Espiritual">
+            Batalha Espiritual
+          </button>
+          <button class="filter-button" data-category="Vida Cristã">
+            Vida Cristã
+          </button>
+          <button class="filter-button" data-category="Igreja e Ministério">
+            Igreja e Ministério
+          </button>
+        </div>
+
+        <div class="prayer-grid" id="prayerGrid"></div>
+
+        <p id="emptyMessage" class="empty-message" hidden>
+          Nenhuma oração encontrada.
+        </p>
+
+      </div>
+    </section>
+
+    <section class="scripture-section">
+      <div class="container scripture-content">
+
+        <span class="eyebrow">PALAVRA DE DEUS</span>
+
+        <blockquote>
+          “Orai sem cessar.”
+        </blockquote>
+
+        <p>1 Tessalonicenses 5:17</p>
+
+      </div>
+    </section>
+
+    <section class="about-section" id="sobre">
+      <div class="container about-content">
+
+        <span class="eyebrow">MINISTÉRIO ATALAIA</span>
+
+        <h2>Uma vida de oração e comunhão com Deus</h2>
+
+        <p>
+          Este projeto tem como propósito incentivar a vida devocional,
+          o conhecimento das Escrituras e o desenvolvimento de uma
+          comunhão profunda com Deus por meio da oração.
+        </p>
+
+        <p class="about-motto">
+          Proclamando a Verdade. Formando Discípulos.
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <strong>MINISTÉRIO ATALAIA</strong>
+      <p>Orações Bíblicas</p>
+      <small>© 2026 — Todos os direitos reservados.</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

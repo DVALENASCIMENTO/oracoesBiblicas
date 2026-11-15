@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101c32">
+<title>O Pai Nosso | Ministério Atalaia</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #101c32;
+  --navy-light: #1b2b46;
+  --gold: #c6a45c;
+  --gold-light: #e4cb91;
+  --cream: #f5f1e8;
+  --white: #ffffff;
+  --text: #283449;
+  --muted: #788194;
+  --shadow: 0 18px 55px rgba(0,0,0,.22);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 0%, #263b5b 0%, transparent 45%),
+    var(--navy);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  width: 100%;
+  padding: 20px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(198,164,92,.25);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--gold-light);
+  font-size: 22px;
+}
+
+.brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.brand-subtitle {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--gold-light);
+  margin-top: 3px;
+}
+
+.back-link {
+  color: var(--gold-light);
+  text-decoration: none;
+  font-size: 12px;
+  border: 1px solid rgba(198,164,92,.45);
+  padding: 10px 16px;
+  border-radius: 30px;
+  transition: .3s;
+}
+
+.back-link:hover {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+  padding: 35px 20px 45px;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 27px;
+}
+
+.eyebrow {
+  color: var(--gold-light);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 10px;
+  margin-bottom: 10px;
+}
+
+.intro h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 6vw, 55px);
+  font-weight: 500;
+}
+
+.intro p {
+  color: #bdc6d4;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.book-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.book {
+  width: min(100%, 760px);
+  min-height: 490px;
+  background: var(--cream);
+  color: var(--text);
+  border-radius: 5px 15px 15px 5px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  border-left: 9px solid #b28d49;
+}
+
+.book::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 9px;
+  width: 13px;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(0,0,0,.13), transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.page {
+  min-height: 490px;
+  padding: 55px clamp(28px, 8vw, 75px);
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  animation: appear .45s ease;
+}
+
+.page.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-number {
+  font-size: 10px;
+  color: #9a875e;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.page h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 5vw, 43px);
+  color: var(--navy);
+  font-weight: 600;
+  line-height: 1.08;
+  margin-bottom: 22px;
+}
+
+.page h3 {
+  font-family: 'Cormorant Garamond', serif;
+  color: #987638;
+  font-size: 25px;
+  margin: 18px 0 8px;
+}
+
+.page p {
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 14px;
+  color: #465166;
+}
+
+.page blockquote {
+  border-left: 3px solid var(--gold);
+  padding: 14px 20px;
+  margin: 15px 0 20px;
+  background: rgba(198,164,92,.09);
+  color: var(--navy);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  line-height: 1.5;
+}
+
+.page .highlight {
+  color: #987638;
+  font-weight: 600;
+}
+
+.cover {
+  text-align: center;
+  align-items: center;
+  background:
+    radial-gradient(circle at center, rgba(198,164,92,.13), transparent 55%),
+    var(--cream);
+}
+
+.cover .cross {
+  width: 75px;
+  height: 75px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 42px;
+  color: #a78342;
+  margin-bottom: 30px;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.cover h2 {
+  font-size: clamp(46px, 8vw, 65px);
+  margin-bottom: 8px;
+}
+
+.cover .subtitle {
+  color: #987638;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+}
+
+.cover .verse {
+  margin-top: 40px;
+  max-width: 420px;
+  font-style: italic;
+  font-size: 13px;
+}
+
+.cover .ministry {
+  margin-top: 35px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #987638;
+  font-weight: 700;
+}
+
+.reference {
+  display: inline-block;
+  color: #9a7534;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px dotted #b99b61;
+  cursor: pointer;
+  margin: 0 2px;
+}
+
+.reference:hover {
+  color: var(--navy);
+}
+
+.ref-note {
+  background: rgba(198,164,92,.10);
+  padding: 13px 16px;
+  border-radius: 5px;
+  font-size: 12px;
+  color: #566174;
+  margin-top: 10px;
+}
+
+.navigation {
+  width: min(100%, 760px);
+  margin: 22px auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.nav-button {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  padding: 12px 22px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  transition: .3s;
+}
+
+.nav-button:hover:not(:disabled) {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.nav-button:disabled {
+  opacity: .3;
+  cursor: not-allowed;
+}
+
+.page-counter {
+  font-size: 12px;
+  color: #c4cbd5;
+  white-space: nowrap;
+}
+
+.progress-track {
+  width: min(100%, 760px);
+  height: 3px;
+  margin: 17px auto 0;
+  background: rgba(255,255,255,.15);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress {
+  width: 11.11%;
+  height: 100%;
+  background: var(--gold);
+  transition: width .35s;
+}
+
+footer {
+  padding: 20px;
+  text-align: center;
+  color: #9ba7b9;
+  font-size: 10px;
+  letter-spacing: 1px;
+  border-top: 1px solid rgba(198,164,92,.15);
+}
+
+footer strong {
+  color: var(--gold-light);
+  font-weight: 500;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(4,10,20,.78);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 10;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-content {
+  background: var(--cream);
+  color: var(--text);
+  width: min(100%, 480px);
+  padding: 32px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  position: relative;
+  animation: appear .3s ease;
+}
+
+.modal-content h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  color: var(--navy);
+  margin-bottom: 13px;
+}
+
+.modal-content p {
+  line-height: 1.8;
+  font-size: 13px;
+  color: #465166;
+}
+
+.close-modal {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  border: 0;
+  background: transparent;
+  font-size: 25px;
+  cursor: pointer;
+  color: var(--navy);
+}
+
+@media(max-width:600px) {
+  header { padding: 15px; }
+  .brand-name { font-size: 19px; }
+  .brand-subtitle { font-size: 8px; }
+  .back-link { font-size: 10px; padding: 9px 11px; }
+  main { padding: 28px 12px 35px; }
+  .book { min-height: 520px; }
+  .page { min-height: 520px; padding: 45px 27px; }
+  .navigation { gap: 8px; }
+  .nav-button { padding: 11px 14px; font-size: 11px; }
+  .page-counter { font-size: 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-icon">✦</div>
+    <div>
+      <div class="brand-name">Ministério Atalaia</div>
+      <div class="brand-subtitle">PROCLAMANDO A VERDADE. FORMANDO DISCÍPULOS.</div>
+    </div>
+  </div>
+
+  <a class="back-link" href="../index.html">← Biblioteca</a>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="eyebrow">Biblioteca de Orações</div>
+    <h1>O Pai Nosso</h1>
+    <p>A oração ensinada por Jesus Cristo</p>
+  </section>
+
+  <div class="book-area">
+    <article class="book">
+
+      <!-- PÁGINA 1 -->
+      <section class="page cover active">
+        <div class="cross">✝</div>
+        <div class="page-number">Ministério Atalaia apresenta</div>
+        <h2>O Pai<br>Nosso</h2>
+        <div class="subtitle">A oração ensinada por Jesus Cristo</div>
+        <p class="verse">
+          “Portanto, vós orareis assim...”
+          <br>Mateus 6:9
+        </p>
+        <div class="ministry">ORAÇÕES BÍBLICAS</div>
+      </section>
+
+      <!-- PÁGINA 2 -->
+      <section class="page">
+        <div class="page-number">Página 02 · Apresentação</div>
+        <h2>Uma oração que revela o coração do Pai</h2>
+
+        <p>
+          O Pai Nosso é uma das passagens mais conhecidas das Escrituras.
+          Entretanto, sua profundidade ultrapassa a repetição de palavras.
+          Jesus ensinou aos seus discípulos uma maneira de se aproximarem
+          de Deus, reconhecendo sua santidade, sua soberania e sua provisão.
+        </p>
+
+        <p>
+          Essa oração apresenta princípios fundamentais da vida cristã:
+          adoração, submissão, dependência, perdão, vigilância e confiança.
+        </p>
+
+        <blockquote>
+          A oração não é apenas apresentar pedidos a Deus, mas também
+          reconhecer quem Ele é e submeter nossa vida à sua vontade.
+        </blockquote>
+
+        <p>
+          Referências para estudo:
+          <a class="reference" data-ref="mt6">Mateus 6:5–15</a> e
+          <a class="reference" data-ref="lc11">Lucas 11:1–4</a>.
+        </p>
+      </section>
+
+      <!-- PÁGINA 3 -->
+      <section class="page">
+        <div class="page-number">Página 03 · Contexto bíblico</div>
+        <h2>O contexto do ensino de Jesus</h2>
+
+        <p>
+          O Pai Nosso aparece no Sermão do Monte, no contexto do ensino
+          de Jesus sobre a verdadeira prática da justiça diante de Deus.
+        </p>
+
+        <p>
+          Jesus advertiu seus discípulos contra a prática religiosa feita
+          para receber reconhecimento humano. A oração deveria nascer de
+          uma relação sincera com o Pai, e não de uma apresentação pública
+          destinada a impressionar pessoas.
+        </p>
+
+        <h3>O lugar secreto</h3>
+
+        <p>
+          Em <a class="reference" data-ref="mt6">Mateus 6:5–6</a>,
+          Jesus ensina sobre a oração sincera e a intimidade com Deus.
+          O Pai conhece as necessidades de seus filhos.
+        </p>
+
+        <h3>Não multiplicar palavras vazias</h3>
+
+        <p>
+          Em <a class="reference" data-ref="mt6">Mateus 6:7–8</a>,
+          Jesus também ensina que a oração não depende de repetições
+          mecânicas. Deus conhece aquilo de que precisamos.
+        </p>
+
+        <div class="ref-note">
+          Princípio: a oração cristã deve expressar relacionamento,
+          sinceridade e confiança no Pai celestial.
+        </div>
+      </section>
+
+      <!-- PÁGINA 4 -->
+      <section class="page">
+        <div class="page-number">Página 04 · A invocação</div>
+        <h2>“Pai nosso, que estás nos céus”</h2>
+
+        <blockquote>
+          Pai nosso, que estás nos céus...
+        </blockquote>
+
+        <p>
+          Jesus começa ensinando seus discípulos a se dirigirem a Deus
+          como Pai. Essa expressão revela relacionamento, pertencimento
+          e confiança.
+        </p>
+
+        <h3>Pai nosso</h3>
+
+        <p>
+          A oração não é individualista. A expressão “nosso” lembra que
+          aqueles que pertencem a Deus fazem parte de uma comunidade
+          de fé. Somos chamados a orar também uns pelos outros.
+        </p>
+
+        <h3>Que estás nos céus</h3>
+
+        <p>
+          Deus é Pai, mas também é soberano e transcendente. Ele não está
+          limitado à criação. Sua autoridade e majestade ultrapassam
+          toda compreensão humana.
+        </p>
+
+        <p>
+          Leia:
+          <a class="reference" data-ref="sl103">Salmos 103:19</a> e
+          <a class="reference" data-ref="rm8">Romanos 8:15–16</a>.
+        </p>
+      </section>
+
+      <!-- PÁGINA 5 -->
+      <section class="page">
+        <div class="page-number">Página 05 · Adoração e submissão</div>
+        <h2>O nome, o Reino e a vontade de Deus</h2>
+
+        <blockquote>
+          Santificado seja o teu nome. Venha o teu Reino. Seja feita a tua
+          vontade, assim na terra como no céu.
+        </blockquote>
+
+        <h3>Santificado seja o teu nome</h3>
+        <p>
+          O nome de Deus representa sua identidade, seu caráter e sua
+          santidade. Santificar seu nome significa honrá-lo e reconhecê-lo
+          como santo em nossa vida.
+        </p>
+
+        <h3>Venha o teu Reino</h3>
+        <p>
+          Pedir a vinda do Reino é desejar que o governo de Deus se manifeste.
+          É reconhecer o senhorio de Cristo e desejar que sua justiça
+          transforme vidas.
+        </p>
+
+        <h3>Seja feita a tua vontade</h3>
+        <p>
+          A oração nos conduz à submissão. Não buscamos apenas que Deus
+          aprove nossos planos, mas aprendemos a desejar aquilo que
+          corresponde à sua vontade.
+        </p>
+
+        <p>
+          Leia:
+          <a class="reference" data-ref="mt6">Mateus 6:9–10</a>,
+          <a class="reference" data-ref="rm12">Romanos 12:2</a> e
+          <a class="reference" data-ref="1jo5">1 João 5:14</a>.
+        </p>
+      </section>
+
+      <!-- PÁGINA 6 -->
+      <section class="page">
+        <div class="page-number">Página 06 · Dependência e perdão</div>
+        <h2>O pão diário e o perdão</h2>
+
+        <blockquote>
+          O pão nosso de cada dia dá-nos hoje. E perdoa-nos as nossas
+          dívidas, assim como nós perdoamos aos nossos devedores.
+        </blockquote>
+
+        <h3>O pão nosso de cada dia</h3>
+        <p>
+          Deus é a fonte da provisão. Pedir o pão diário expressa dependência
+          e confiança. Reconhecemos que nossas necessidades estão diante
+          daquele que sustenta a vida.
+        </p>
+
+        <h3>Perdoa-nos as nossas dívidas</h3>
+        <p>
+          O pecado rompe a comunhão com Deus. Precisamos reconhecer nossas
+          falhas e buscar seu perdão. A oração também nos confronta com a
+          responsabilidade de perdoar aqueles que nos ofendem.
+        </p>
+
+        <h3>Uma vida de misericórdia</h3>
+        <p>
+          O perdão recebido deve produzir em nós uma disposição de
+          misericórdia. Não significa aprovar o mal, mas abandonar
+          a vingança e buscar a graça de Deus.
+        </p>
+
+        <p>
+          Leia:
+          <a class="reference" data-ref="mt6">Mateus 6:11–15</a>,
+          <a class="reference" data-ref="ef4">Efésios 4:32</a> e
+          <a class="reference" data-ref="cl3">Colossenses 3:13</a>.
+        </p>
+      </section>
+
+      <!-- PÁGINA 7 -->
+      <section class="page">
+        <div class="page-number">Página 07 · Vigilância espiritual</div>
+        <h2>Livramento da tentação e do mal</h2>
+
+        <blockquote>
+          E não nos induzas à tentação, mas livra-nos do mal.
+        </blockquote>
+
+        <p>
+          Essa parte da oração expressa a consciência de nossa dependência
+          de Deus diante das tentações e do mal.
+        </p>
+
+        <h3>Vigilância</h3>
+        <p>
+          O discípulo de Cristo não deve tratar o pecado com indiferença.
+          É necessário vigiar, orar e permanecer firme na Palavra.
+        </p>
+
+        <h3>Livramento</h3>
+        <p>
+          Pedimos ao Senhor proteção e direção para não ceder ao pecado.
+          Reconhecemos que precisamos de sua graça para permanecer fiéis.
+        </p>
+
+        <p>
+          Leia:
+          <a class="reference" data-ref="1co10">1 Coríntios 10:13</a>,
+          <a class="reference" data-ref="tg1">Tiago 1:13–14</a> e
+          <a class="reference" data-ref="ef6">Efésios 6:10–18</a>.
+        </p>
+
+        <div class="ref-note">
+          A tentação não deve ser confundida com a prática do pecado.
+          O discípulo é chamado a resistir e buscar a ajuda de Deus.
+        </div>
+      </section>
+
+      <!-- PÁGINA 8 -->
+      <section class="page">
+        <div class="page-number">Página 08 · Momento devocional</div>
+        <h2>Uma oração baseada no Pai Nosso</h2>
+
+        <p>
+          Pai celestial, Deus santo e soberano, eu me aproximo de ti
+          em nome de Jesus Cristo.
+        </p>
+
+        <p>
+          Santificado seja o teu nome em minha vida. Que o teu Reino
+          se manifeste em meu coração, em minha família e em tudo aquilo
+          que faço.
+        </p>
+
+        <p>
+          Ensina-me a desejar a tua vontade acima dos meus próprios desejos.
+          Dá-me hoje o sustento necessário e um coração grato por tua provisão.
+        </p>
+
+        <p>
+          Perdoa as minhas falhas e ensina-me a perdoar aqueles que me
+          ofenderam. Livra-me do pecado, fortalece minha fé e guarda
+          meus passos.
+        </p>
+
+        <p>
+          Que minha vida manifeste teu amor, tua justiça e tua santidade.
+          Em nome de Jesus. Amém!
+        </p>
+      </section>
+
+      <!-- PÁGINA 9 -->
+      <section class="page">
+        <div class="page-number">Página 09 · Reflexão final</div>
+        <h2>Aprendendo a viver em oração</h2>
+
+        <p>
+          O Pai Nosso não é apenas um texto para ser pronunciado.
+          É também um modelo que orienta nossa vida de oração.
+        </p>
+
+        <h3>Pratique os princípios</h3>
+
+        <p>1. Aproxime-se de Deus com confiança filial.</p>
+        <p>2. Honre a santidade do nome do Senhor.</p>
+        <p>3. Busque o Reino de Deus em primeiro lugar.</p>
+        <p>4. Submeta seus planos à vontade do Pai.</p>
+        <p>5. Dependa de Deus em suas necessidades diárias.</p>
+        <p>6. Perdoe como alguém que recebeu perdão.</p>
+        <p>7. Vigie e permaneça firme diante das tentações.</p>
+
+        <blockquote>
+          “Mas buscai primeiro o Reino de Deus, e a sua justiça...”
+          <br>Mateus 6:33
+        </blockquote>
+
+        <h3>Ministério Atalaia</h3>
+        <p>
+          Proclamando a verdade. Formando discípulos.
+        </p>
+        <p class="highlight">
+          Que a oração seja parte constante de sua caminhada com Cristo.
+        </p>
+      </section>
+
+    </article>
+  </div>
+
+  <nav class="navigation" aria-label="Navegação do flipbook">
+    <button class="nav-button" id="prev" disabled>← Anterior</button>
+    <span class="page-counter" id="counter">Página 1 de 9</span>
+    <button class="nav-button" id="next">Próxima →</button>
+  </nav>
+
+  <div class="progress-track">
+    <div class="progress" id="progress"></div>
+  </div>
+</main>
+
+<footer>
+  <strong>MINISTÉRIO ATALAIA</strong> · PROCLAMANDO A VERDADE. FORMANDO DISCÍPULOS.
+</footer>
+
+<!-- POPUP DE REFERÊNCIAS -->
+<div class="modal" id="referenceModal">
+  <div class="modal-content">
+    <button class="close-modal" id="closeModal" aria-label="Fechar">×</button>
+    <h3 id="modalTitle">Referência bíblica</h3>
+    <p id="modalText"></p>
+  </div>
+</div>
+
+<script>
+const pages = Array.from(document.querySelectorAll('.page'));
+const prevButton = document.getElementById('prev');
+const nextButton = document.getElementById('next');
+const counter = document.getElementById('counter');
+const progress = document.getElementById('progress');
+
+let currentPage = 0;
+
+function showPage(index) {
+  if (index < 0 || index >= pages.length) return;
+
+  pages[currentPage].classList.remove('active');
+  currentPage = index;
+  pages[currentPage].classList.add('active');
+
+  prevButton.disabled = currentPage === 0;
+  nextButton.disabled = currentPage === pages.length - 1;
+
+  counter.textContent = `Página ${currentPage + 1} de ${pages.length}`;
+
+  progress.style.width =
+    `${((currentPage + 1) / pages.length) * 100}%`;
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+prevButton.addEventListener('click', () => {
+  showPage(currentPage - 1);
+});
+
+nextButton.addEventListener('click', () => {
+  showPage(currentPage + 1);
+});
+
+/* NAVEGAÇÃO PELO TECLADO */
+document.addEventListener('keydown', event => {
+  if (event.key === 'ArrowRight') {
+    showPage(currentPage + 1);
+  }
+
+  if (event.key === 'ArrowLeft') {
+    showPage(currentPage - 1);
+  }
+
+  if (event.key === 'Escape') {
+    closeModal();
+  }
+});
+
+/* REFERÊNCIAS BÍBLICAS */
+const references = {
+  mt6: {
+    title: 'Mateus 6:5–15',
+    text: 'Jesus ensina sobre a oração sincera, o lugar secreto, a confiança no Pai e apresenta o modelo do Pai Nosso. O texto também destaca a importância do perdão.'
+  },
+
+  lc11: {
+    title: 'Lucas 11:1–4',
+    text: 'Após observar Jesus orando, um dos discípulos pede que Ele os ensine a orar. Jesus apresenta uma forma de oração que enfatiza o Pai, o Reino, o pão diário, o perdão e a proteção diante da tentação.'
+  },
+
+  sl103: {
+    title: 'Salmos 103:19',
+    text: 'O salmista declara que o Senhor estabeleceu seu trono nos céus e que seu Reino domina sobre tudo. O versículo destaca a soberania divina.'
+  },
+
+  rm8: {
+    title: 'Romanos 8:15–16',
+    text: 'Paulo ensina que os que receberam o Espírito de adoção podem clamar: Aba, Pai. O Espírito testifica que pertencemos à família de Deus.'
+  },
+
+  rm12: {
+    title: 'Romanos 12:2',
+    text: 'O apóstolo Paulo exorta os cristãos a não se conformarem com este mundo, mas a serem transformados pela renovação da mente para discernir a boa, agradável e perfeita vontade de Deus.'
+  },
+
+  '1jo5': {
+    title: '1 João 5:14',
+    text: 'A confiança diante de Deus está relacionada a pedir segundo a sua vontade. A oração cristã não é uma tentativa de impor nossos desejos ao Senhor.'
+  },
+
+  '1co10': {
+    title: '1 Coríntios 10:13',
+    text: 'Paulo ensina que Deus é fiel e não permitirá que a tentação ultrapasse aquilo que podemos suportar, mas providenciará também o escape.'
+  },
+
+  tg1: {
+    title: 'Tiago 1:13–14',
+    text: 'Tiago esclarece que Deus não tenta ninguém para o mal. A tentação está relacionada aos desejos que atraem e seduzem a pessoa.'
+  },
+
+  ef6: {
+    title: 'Efésios 6:10–18',
+    text: 'Paulo apresenta a armadura de Deus: verdade, justiça, evangelho da paz, fé, salvação, Palavra de Deus e oração perseverante.'
+  },
+
+  ef4: {
+    title: 'Efésios 4:32',
+    text: 'Os cristãos são chamados a ser bondosos, compassivos e a perdoar uns aos outros, assim como Deus os perdoou em Cristo.'
+  },
+
+  cl3: {
+    title: 'Colossenses 3:13',
+    text: 'Paulo orienta os cristãos a suportarem uns aos outros e perdoarem mutuamente, seguindo o exemplo do perdão recebido do Senhor.'
+  }
+};
+
+const modal = document.getElementById('referenceModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalText = document.getElementById('modalText');
+const closeButton = document.getElementById('closeModal');
+
+document.querySelectorAll('.reference').forEach(link => {
+  link.addEventListener('click', () => {
+    const key = link.dataset.ref;
+    const reference = references[key];
+
+    if (!reference) return;
+
+    modalTitle.textContent = reference.title;
+    modalText.textContent = reference.text;
+    modal.classList.add('open');
+  });
+});
+
+function closeModal() {
+  modal.classList.remove('open');
+}
+
+closeButton.addEventListener('click', closeModal);
+
+modal.addEventListener('click', event => {
+  if (event.target === modal) {
+    closeModal();
+  }
+});
+</script>
+
+</body>
+</html>

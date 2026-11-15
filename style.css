@@ -1,0 +1,558 @@
+:root {
+  --navy: #101d35;
+  --navy-light: #1b2d4c;
+  --gold: #c7a76c;
+  --gold-light: #e3c995;
+  --cream: #f7f5ef;
+  --white: #ffffff;
+  --text: #263247;
+  --muted: #778092;
+  --border: #e8e5dc;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+.header {
+  background: var(--navy);
+  color: var(--white);
+  padding: 18px 0;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--white);
+}
+
+.brand-symbol {
+  color: var(--gold);
+  font-size: 35px;
+}
+
+.brand strong {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.brand small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: var(--gold-light);
+}
+
+.navigation {
+  display: flex;
+  gap: 28px;
+}
+
+.navigation a {
+  color: #e8eaf0;
+  text-decoration: none;
+  font-size: 13px;
+  transition: color .3s;
+}
+
+.navigation a:hover {
+  color: var(--gold);
+}
+
+.hero {
+  min-height: 490px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(12,24,45,.96), rgba(12,24,45,.65)),
+    url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85")
+    center/cover;
+  color: var(--white);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 90px 0;
+}
+
+.eyebrow {
+  display: block;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(55px, 8vw, 88px);
+  font-weight: 500;
+  line-height: 1;
+  margin-bottom: 25px;
+}
+
+.hero h1 em {
+  color: var(--gold-light);
+}
+
+.hero p {
+  max-width: 520px;
+  color: #e0e4ed;
+  font-size: 15px;
+  margin-bottom: 30px;
+}
+
+.primary-button {
+  display: inline-flex;
+  gap: 18px;
+  align-items: center;
+  padding: 13px 23px;
+  background: var(--gold);
+  color: var(--navy);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 12px;
+  border-radius: 3px;
+  transition: .3s;
+}
+
+.primary-button:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.featured-section,
+.library-section {
+  padding: 85px 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading h2,
+.about-content h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(35px, 5vw, 48px);
+  color: var(--navy);
+  font-weight: 600;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.featured-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(16,29,53,.06);
+}
+
+.featured-info {
+  padding: 45px;
+}
+
+.featured-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.featured-info h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 42px;
+  color: var(--navy);
+  margin-top: 12px;
+}
+
+.reference {
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.featured-info > p:not(.reference) {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.text-link {
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  color: var(--gold);
+}
+
+.audio-player {
+  background: var(--navy);
+  color: var(--white);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.audio-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.audio-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: 50%;
+  font-size: 22px;
+}
+
+.audio-header strong,
+.audio-header small {
+  display: block;
+}
+
+.audio-header strong {
+  font-size: 14px;
+}
+
+.audio-header small {
+  font-size: 11px;
+  color: #aeb9ca;
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.play-button {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--navy);
+  cursor: pointer;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.play-button:hover {
+  background: var(--gold-light);
+}
+
+.player-timeline {
+  flex: 1;
+  min-width: 0;
+}
+
+.time-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #c4cbd6;
+  margin-bottom: 5px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 25px;
+  font-size: 11px;
+  color: #c4cbd6;
+}
+
+.volume-control input {
+  max-width: 120px;
+}
+
+.audio-status {
+  color: var(--gold-light);
+  font-size: 10px;
+  margin-top: 15px;
+}
+
+.search-area {
+  max-width: 650px;
+  margin: 0 auto 25px;
+}
+
+.search-area input {
+  width: 100%;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--white);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.search-area input:focus {
+  border-color: var(--gold);
+}
+
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.filter-button {
+  padding: 10px 17px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  border-radius: 30px;
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  color: var(--text);
+  transition: .3s;
+}
+
+.filter-button:hover,
+.filter-button.active {
+  background: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
+}
+
+.prayer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.prayer-card {
+  background: var(--white);
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: .3s;
+}
+
+.prayer-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(16,29,53,.08);
+  border-color: var(--gold);
+}
+
+.card-category {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.prayer-card h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 27px;
+  color: var(--navy);
+  margin: 12px 0 5px;
+}
+
+.card-reference {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.card-description {
+  font-size: 13px;
+  color: var(--muted);
+  min-height: 65px;
+  margin-bottom: 20px;
+}
+
+.card-link {
+  display: inline-block;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.card-link:hover {
+  color: var(--gold);
+}
+
+.empty-message {
+  text-align: center;
+  color: var(--muted);
+  padding: 30px;
+}
+
+.scripture-section {
+  background: var(--navy);
+  color: var(--white);
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.scripture-content blockquote {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-style: italic;
+  margin: 15px 0;
+}
+
+.scripture-content > p {
+  color: var(--gold-light);
+  font-size: 13px;
+}
+
+.about-section {
+  padding: 85px 0;
+  text-align: center;
+}
+
+.about-content {
+  max-width: 760px;
+}
+
+.about-content > p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 15px auto;
+}
+
+.about-motto {
+  color: var(--gold) !important;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.footer {
+  background: #0b1528;
+  color: var(--white);
+  text-align: center;
+  padding: 35px 15px;
+}
+
+.footer strong {
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+.footer p {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 23px;
+}
+
+.footer small {
+  color: #8994a7;
+  font-size: 10px;
+}
+
+@media (max-width: 850px) {
+  .featured-card {
+    grid-template-columns: 1fr;
+  }
+
+  .prayer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .header-content {
+    flex-direction: column;
+  }
+
+  .navigation {
+    gap: 20px;
+  }
+
+  .hero {
+    min-height: 420px;
+  }
+
+  .hero-content {
+    padding: 65px 0;
+  }
+
+  .featured-section,
+  .library-section,
+  .about-section {
+    padding: 60px 0;
+  }
+
+  .featured-info,
+  .audio-player {
+    padding: 28px;
+  }
+
+  .prayer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .category-filters {
+    gap: 7px;
+  }
+
+  .filter-button {
+    padding: 9px 13px;
+  }
+}
