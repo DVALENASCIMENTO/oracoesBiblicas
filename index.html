@@ -1,252 +1,671 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="theme-color" content="#101d35">
-  <meta name="description" content="Orações Bíblicas — Ministério Atalaia. Uma biblioteca de orações fundamentadas na Palavra de Deus.">
+  <meta name="theme-color" content="#101c32">
 
-  <title>Orações Bíblicas | Ministério Atalaia</title>
+  <meta name="description"
+    content="Livro de Orações Bíblicas — Ministério Atalaia. Uma jornada de oração, consagração e intimidade com Deus.">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Livro de Orações Bíblicas | Ministério Atalaia</title>
 
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <header class="header">
-    <div class="container header-content">
+<header class="header">
 
-      <a href="#" class="brand">
-        <span class="brand-symbol">✦</span>
-        <span>
-          <strong>MINISTÉRIO ATALAIA</strong>
-          <small>PROCLAMANDO A VERDADE. FORMANDO DISCÍPULOS.</small>
-        </span>
+  <div class="brand">
+
+    <span class="brand-symbol">✦</span>
+
+    <div>
+      <h1>MINISTÉRIO ATALAIA</h1>
+      <p>Proclamando a Verdade. Formando Discípulos.</p>
+    </div>
+
+  </div>
+
+</header>
+
+<main class="container">
+
+  <!-- APRESENTAÇÃO -->
+
+  <section class="hero">
+
+    <span class="eyebrow">BIBLIOTECA DE ORAÇÃO</span>
+
+    <h2>Livro de Orações Bíblicas</h2>
+
+    <p>
+      Uma jornada de oração, consagração e intimidade com Deus.
+    </p>
+
+    <div class="hero-info">
+      <span>83 Orações Bíblicas</span>
+      <span>8 Partes</span>
+      <span>Ministério Atalaia</span>
+    </div>
+
+  </section>
+
+
+  <!-- REPRODUTOR MUSICAL -->
+
+  <section class="music-section">
+
+    <div class="section-heading">
+
+      <div>
+        <span class="eyebrow">AMBIENTE DE ADORAÇÃO</span>
+        <h2>Música instrumental</h2>
+      </div>
+
+      <span class="music-icon">♫</span>
+
+    </div>
+
+    <p id="music-name" class="track-name">
+      Nenhuma música selecionada
+    </p>
+
+    <audio id="background-music" preload="none"></audio>
+
+    <div class="music-controls">
+
+      <button
+        id="previous-track"
+        class="control-button"
+        type="button"
+        aria-label="Faixa anterior">
+        |◀
+      </button>
+
+      <button
+        id="music-play"
+        class="play-button"
+        type="button"
+        aria-label="Reproduzir música">
+        ▶
+      </button>
+
+      <button
+        id="next-track"
+        class="control-button"
+        type="button"
+        aria-label="Próxima faixa">
+        ▶|
+      </button>
+
+    </div>
+
+    <label for="music-select">
+      Escolher música instrumental
+    </label>
+
+    <select id="music-select">
+
+      <option value="0">Adoração e Intimidade</option>
+      <option value="1">Piano para Oração</option>
+      <option value="2">Ambiente de Consagração</option>
+      <option value="3">Descanso na Presença de Deus</option>
+      <option value="4">Instrumental de Adoração</option>
+
+    </select>
+
+    <div class="volume-control">
+
+      <label for="music-volume">
+        Volume da música
+      </label>
+
+      <input
+        id="music-volume"
+        type="range"
+        min="0"
+        max="1"
+        step="0.01"
+        value="0.25">
+
+    </div>
+
+    <label class="check-option">
+
+      <input type="checkbox" id="music-repeat">
+
+      Repetir a música atual
+
+    </label>
+
+  </section>
+
+
+  <!-- BIBLIOTECA DE ORAÇÕES -->
+
+  <section class="prayer-section">
+
+    <div class="section-heading">
+
+      <div>
+        <span class="eyebrow">83 ORAÇÕES BÍBLICAS</span>
+        <h2>Biblioteca de orações</h2>
+      </div>
+
+    </div>
+
+    <input
+      type="search"
+      id="prayer-search"
+      placeholder="Pesquisar pelo título da oração..."
+      aria-label="Pesquisar oração">
+
+    <label for="prayer-select">
+      Selecione uma oração
+    </label>
+
+
+    <select id="prayer-select">
+
+      <!-- ==================================
+           PARTE I — ORAÇÕES FUNDAMENTAIS
+      =================================== -->
+
+      <optgroup label="PARTE I — ORAÇÕES FUNDAMENTAIS">
+
+        <option value="pai-nosso" data-ref="Mateus 6:9–13">
+          01. Pai Nosso
+        </option>
+
+        <option value="oracao-de-adoracao" data-ref="Salmo 103">
+          02. Oração de adoração
+        </option>
+
+        <option value="oracao-de-entrega" data-ref="Romanos 12:1–2">
+          03. Oração de entrega
+        </option>
+
+        <option value="oracao-de-consagracao" data-ref="Salmo 139:23–24">
+          04. Oração de consagração
+        </option>
+
+        <option value="oracao-de-gratidao" data-ref="1 Tessalonicenses 5:16–18">
+          05. Oração de gratidão
+        </option>
+
+        <option value="oracao-de-arrependimento" data-ref="Salmo 51">
+          06. Oração de arrependimento
+        </option>
+
+        <option value="oracao-por-sabedoria" data-ref="Tiago 1:5">
+          07. Oração por sabedoria
+        </option>
+
+        <option value="oracao-por-direcao" data-ref="Salmo 25:4–5">
+          08. Oração por direção
+        </option>
+
+        <option value="oracao-por-intimidade-com-deus" data-ref="Salmo 63">
+          09. Oração por intimidade com Deus
+        </option>
+
+        <option value="oracao-pela-presenca-de-deus" data-ref="Êxodo 33:12–18">
+          10. Oração pela presença de Deus
+        </option>
+
+      </optgroup>
+
+
+      <!-- ==================================
+           PARTE II — A ARMADURA DE DEUS
+      =================================== -->
+
+      <optgroup label="PARTE II — A ARMADURA DE DEUS">
+
+        <option value="oracao-para-ser-fortalecido-no-senhor" data-ref="Efésios 6:10">
+          11. Oração para ser fortalecido no Senhor
+        </option>
+
+        <option value="oracao-pelo-cinturao-da-verdade" data-ref="Efésios 6:14">
+          12. Oração pelo cinturão da verdade
+        </option>
+
+        <option value="oracao-pela-couraca-da-justica" data-ref="Efésios 6:14">
+          13. Oração pela couraça da justiça
+        </option>
+
+        <option value="oracao-pela-preparacao-do-evangelho-da-paz" data-ref="Efésios 6:15">
+          14. Oração pela preparação do Evangelho da paz
+        </option>
+
+        <option value="oracao-pelo-escudo-da-fe" data-ref="Efésios 6:16">
+          15. Oração pelo escudo da fé
+        </option>
+
+        <option value="oracao-pelo-capacete-da-salvacao" data-ref="Efésios 6:17">
+          16. Oração pelo capacete da salvação
+        </option>
+
+        <option value="oracao-pela-espada-do-espirito" data-ref="Efésios 6:17">
+          17. Oração pela espada do Espírito
+        </option>
+
+        <option value="oracao-pela-perseveranca-na-batalha-espiritual" data-ref="Efésios 6:18">
+          18. Oração pela perseverança na batalha espiritual
+        </option>
+
+        <option value="oracao-pela-vigilancia-e-intercessao" data-ref="Efésios 6:18">
+          19. Oração pela vigilância e intercessão
+        </option>
+
+        <option value="oracao-contra-as-ciladas-do-diabo" data-ref="Efésios 6:11">
+          20. Oração para permanecer firme contra as ciladas do diabo
+        </option>
+
+      </optgroup>
+
+
+      <!-- ==================================
+           PARTE III — O FRUTO DO ESPÍRITO
+      =================================== -->
+
+      <optgroup label="PARTE III — O FRUTO DO ESPÍRITO">
+
+        <option value="oracao-para-produzir-o-fruto-do-espirito" data-ref="Gálatas 5:22–23">
+          21. Oração para produzir o fruto do Espírito
+        </option>
+
+        <option value="oracao-por-amor" data-ref="1 Coríntios 13">
+          22. Oração por amor
+        </option>
+
+        <option value="oracao-por-alegria" data-ref="Gálatas 5:22">
+          23. Oração por alegria
+        </option>
+
+        <option value="oracao-por-paz" data-ref="Gálatas 5:22">
+          24. Oração por paz
+        </option>
+
+        <option value="oracao-por-longanimidade" data-ref="Gálatas 5:22">
+          25. Oração por longanimidade
+        </option>
+
+        <option value="oracao-por-benignidade" data-ref="Gálatas 5:22">
+          26. Oração por benignidade
+        </option>
+
+        <option value="oracao-por-bondade" data-ref="Gálatas 5:22">
+          27. Oração por bondade
+        </option>
+
+        <option value="oracao-por-fidelidade" data-ref="Gálatas 5:22">
+          28. Oração por fidelidade
+        </option>
+
+        <option value="oracao-por-mansidao" data-ref="Gálatas 5:23">
+          29. Oração por mansidão
+        </option>
+
+        <option value="oracao-por-dominio-proprio" data-ref="Gálatas 5:23">
+          30. Oração por domínio próprio
+        </option>
+
+      </optgroup>
+
+
+      <!-- ==================================
+           PARTE IV — OS DONS ESPIRITUAIS
+      =================================== -->
+
+      <optgroup label="PARTE IV — OS DONS ESPIRITUAIS">
+
+        <option value="oracao-pelo-revestimento-do-espirito-santo" data-ref="Atos 1:8">
+          31. Oração pelo revestimento do Espírito Santo
+        </option>
+
+        <option value="oracao-por-sabedoria-espiritual" data-ref="1 Coríntios 12:8">
+          32. Oração por sabedoria espiritual
+        </option>
+
+        <option value="oracao-pela-palavra-da-ciencia" data-ref="1 Coríntios 12:8">
+          33. Oração pela palavra da ciência
+        </option>
+
+        <option value="oracao-pelo-dom-da-fe" data-ref="1 Coríntios 12:9">
+          34. Oração pelo dom da fé
+        </option>
+
+        <option value="oracao-pelos-dons-de-curar" data-ref="1 Coríntios 12:9">
+          35. Oração pelos dons de curar
+        </option>
+
+        <option value="oracao-pela-operacao-de-maravilhas" data-ref="1 Coríntios 12:10">
+          36. Oração pela operação de maravilhas
+        </option>
+
+        <option value="oracao-pela-profecia" data-ref="1 Coríntios 12:10">
+          37. Oração pela profecia
+        </option>
+
+        <option value="oracao-pelo-discernimento-de-espiritos" data-ref="1 Coríntios 12:10">
+          38. Oração pelo discernimento de espíritos
+        </option>
+
+        <option value="oracao-pela-variedade-de-linguas" data-ref="1 Coríntios 12:10">
+          39. Oração pela variedade de línguas
+        </option>
+
+        <option value="oracao-pela-interpretacao-de-linguas" data-ref="1 Coríntios 12:10">
+          40. Oração pela interpretação de línguas
+        </option>
+
+        <option value="oracao-pelos-dons-ministeriais" data-ref="Efésios 4:11–12">
+          41. Oração pelos dons ministeriais
+        </option>
+
+        <option value="oracao-pelo-uso-responsavel-dos-dons" data-ref="1 Coríntios 14:12">
+          42. Oração pelo uso responsável dos dons para edificação da Igreja
+        </option>
+
+      </optgroup>
+
+
+      <!-- ==================================
+           PARTE V — ORAÇÕES DOS SALMOS
+      =================================== -->
+
+      <optgroup label="PARTE V — ORAÇÕES DOS SALMOS">
+
+        <option value="salmo-1" data-ref="Salmo 1">
+          43. Salmo 1 — O caminho dos justos
+        </option>
+
+        <option value="salmo-23" data-ref="Salmo 23">
+          44. Salmo 23 — O Senhor é o meu pastor
+        </option>
+
+        <option value="salmo-27" data-ref="Salmo 27">
+          45. Salmo 27 — O Senhor é a minha luz
+        </option>
+
+        <option value="salmo-34" data-ref="Salmo 34">
+          46. Salmo 34 — O Senhor livra os que o temem
+        </option>
+
+        <option value="salmo-37" data-ref="Salmo 37">
+          47. Salmo 37 — Descansar e confiar no Senhor
+        </option>
+
+        <option value="salmo-42" data-ref="Salmo 42">
+          48. Salmo 42 — A sede pela presença de Deus
+        </option>
+
+        <option value="salmo-46" data-ref="Salmo 46">
+          49. Salmo 46 — Deus é o nosso refúgio
+        </option>
+
+        <option value="salmo-51" data-ref="Salmo 51">
+          50. Salmo 51 — Purificação e restauração
+        </option>
+
+        <option value="salmo-63" data-ref="Salmo 63">
+          51. Salmo 63 — Buscar a Deus de madrugada
+        </option>
+
+        <option value="salmo-84" data-ref="Salmo 84">
+          52. Salmo 84 — Anseio pela casa de Deus
+        </option>
+
+        <option value="salmo-90" data-ref="Salmo 90">
+          53. Salmo 90 — Ensina-nos a contar os nossos dias
+        </option>
+
+        <option value="salmo-91" data-ref="Salmo 91">
+          54. Salmo 91 — Segurança no esconderijo do Altíssimo
+        </option>
+
+        <option value="salmo-103" data-ref="Salmo 103">
+          55. Salmo 103 — Bendize, ó minha alma, ao Senhor
+        </option>
+
+        <option value="salmo-121" data-ref="Salmo 121">
+          56. Salmo 121 — O Senhor é quem te guarda
+        </option>
+
+        <option value="salmo-125" data-ref="Salmo 125">
+          57. Salmo 125 — Segurança dos que confiam no Senhor
+        </option>
+
+        <option value="salmo-139" data-ref="Salmo 139">
+          58. Salmo 139 — Conhecimento e cuidado de Deus
+        </option>
+
+        <option value="salmo-143" data-ref="Salmo 143">
+          59. Salmo 143 — Direção e livramento
+        </option>
+
+      </optgroup>
+
+
+      <!-- ==================================
+           PARTE VI — BATALHA ESPIRITUAL
+      =================================== -->
+
+      <optgroup label="PARTE VI — ORAÇÕES DE BATALHA ESPIRITUAL">
+
+        <option value="oracao-contra-as-tentacoes" data-ref="Mateus 26:41">
+          60. Oração contra as tentações
+        </option>
+
+        <option value="oracao-por-libertacao" data-ref="Salmo 40:1–3">
+          61. Oração por libertação
+        </option>
+
+        <option value="oracao-contra-o-medo" data-ref="Isaías 41:10">
+          62. Oração contra o medo
+        </option>
+
+        <option value="oracao-por-fortalecimento-espiritual" data-ref="Efésios 3:14–21">
+          63. Oração por fortalecimento espiritual
+        </option>
+
+        <option value="oracao-para-vencer-o-pecado" data-ref="Romanos 6:11–14">
+          64. Oração para vencer o pecado
+        </option>
+
+        <option value="oracao-pela-renovacao-da-mente" data-ref="Romanos 12:2">
+          65. Oração pela renovação da mente
+        </option>
+
+        <option value="oracao-pela-resistencia-ao-diabo" data-ref="Tiago 4:7–8">
+          66. Oração pela resistência ao diabo
+        </option>
+
+        <option value="oracao-pela-protecao-da-familia" data-ref="Salmo 91">
+          67. Oração pela proteção da família
+        </option>
+
+        <option value="oracao-pela-perseveranca" data-ref="Efésios 6:18">
+          68. Oração pela perseverança
+        </option>
+
+      </optgroup>
+
+
+      <!-- ==================================
+           PARTE VII — IGREJA E MINISTÉRIO
+      =================================== -->
+
+      <optgroup label="PARTE VII — ORAÇÕES PELA IGREJA E PELO MINISTÉRIO">
+
+        <option value="oracao-pela-unidade-da-igreja" data-ref="João 17:20–23">
+          69. Oração pela unidade da Igreja
+        </option>
+
+        <option value="oracao-pelos-pastores-e-lideres" data-ref="1 Tessalonicenses 5:12–13">
+          70. Oração pelos pastores e líderes
+        </option>
+
+        <option value="oracao-pelos-novos-convertidos" data-ref="Colossenses 1:9–14">
+          71. Oração pelos novos convertidos
+        </option>
+
+        <option value="oracao-pelos-discipulos" data-ref="João 17:17">
+          72. Oração pelos discípulos
+        </option>
+
+        <option value="oracao-pelo-avivamento" data-ref="Habacuque 3:2">
+          73. Oração pelo avivamento
+        </option>
+
+        <option value="oracao-pela-pregacao-do-evangelho" data-ref="Efésios 6:19–20">
+          74. Oração pela pregação do Evangelho
+        </option>
+
+        <option value="oracao-pelas-nacoes" data-ref="1 Timóteo 2:1–4">
+          75. Oração pelas nações
+        </option>
+
+        <option value="oracao-por-trabalhadores-na-seara" data-ref="Mateus 9:37–38">
+          76. Oração por trabalhadores na seara
+        </option>
+
+      </optgroup>
+
+
+      <!-- ==================================
+           PARTE VIII — JESUS E APÓSTOLOS
+      =================================== -->
+
+      <optgroup label="PARTE VIII — ORAÇÕES DE JESUS E DOS APÓSTOLOS">
+
+        <option value="oracao-de-jesus-no-getsemani" data-ref="Mateus 26:36–44">
+          77. Oração de Jesus no Getsêmani
+        </option>
+
+        <option value="oracao-sacerdotal-de-jesus" data-ref="João 17">
+          78. Oração sacerdotal de Jesus
+        </option>
+
+        <option value="oracao-da-igreja-primitiva" data-ref="Atos 4:24–31">
+          79. Oração da Igreja Primitiva
+        </option>
+
+        <option value="oracao-de-estevao" data-ref="Atos 7:59–60">
+          80. Oração de Estêvão
+        </option>
+
+        <option value="oracao-de-paulo-por-sabedoria" data-ref="Efésios 1:15–23">
+          81. Oração de Paulo por sabedoria
+        </option>
+
+        <option value="oracao-de-paulo-pelo-fortalecimento-espiritual" data-ref="Efésios 3:14–21">
+          82. Oração de Paulo pelo fortalecimento espiritual
+        </option>
+
+        <option value="oracao-pela-plenitude-do-conhecimento-de-deus" data-ref="Colossenses 1:9–14">
+          83. Oração pela plenitude do conhecimento de Deus
+        </option>
+
+      </optgroup>
+
+    </select>
+
+
+    <!-- ORAÇÃO SELECIONADA -->
+
+    <article class="selected-prayer">
+
+      <span class="eyebrow">
+        ORAÇÃO SELECIONADA
+      </span>
+
+      <h3 id="prayer-title">
+        Pai Nosso
+      </h3>
+
+      <p class="reference" id="prayer-reference">
+        Mateus 6:9–13
+      </p>
+
+
+      <!-- NARRAÇÃO -->
+
+      <div class="narration">
+
+        <h4>Áudio da oração</h4>
+
+        <audio id="prayer-audio" controls preload="none">
+          Seu navegador não suporta áudio.
+        </audio>
+
+        <div class="volume-control">
+
+          <label for="narration-volume">
+            Volume da narração
+          </label>
+
+          <input
+            id="narration-volume"
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            value="1">
+
+        </div>
+
+      </div>
+
+
+      <!-- FLIPBOOK -->
+
+      <a
+        id="flipbook-link"
+        class="flipbook-button"
+        href="flipbooks/pai-nosso.html"
+        target="_blank"
+        rel="noopener">
+
+        Abrir Flipbook <span>↗</span>
+
       </a>
 
-      <nav class="navigation">
-        <a href="#inicio">Início</a>
-        <a href="#biblioteca">Orações</a>
-        <a href="#sobre">Sobre</a>
-      </nav>
+    </article>
 
-    </div>
-  </header>
+  </section>
 
-  <main>
+</main>
 
-    <section class="hero" id="inicio">
-      <div class="hero-overlay"></div>
 
-      <div class="container hero-content">
-        <span class="eyebrow">MINISTÉRIO ATALAIA APRESENTA</span>
+<!-- RODAPÉ -->
 
-        <h1>Orações <em>Bíblicas</em></h1>
+<footer class="footer">
 
-        <p>
-          Uma jornada de fé, comunhão e intimidade com Deus,
-          fundamentada nas Escrituras Sagradas.
-        </p>
+  <p>MINISTÉRIO ATALAIA</p>
 
-        <a href="#biblioteca" class="primary-button">
-          Explorar orações <span>→</span>
-        </a>
+  <span>
+    Proclamando a Verdade. Formando Discípulos.
+  </span>
 
-      </div>
-    </section>
+  <p class="footer-description">
+    Uma jornada de oração, consagração e intimidade com Deus.
+  </p>
 
-    <section class="featured-section">
-      <div class="container">
+  <small>
+    © <span id="current-year"></span> Ministério Atalaia
+  </small>
 
-        <div class="section-heading">
-          <span class="eyebrow">MOMENTO DE ORAÇÃO</span>
-          <h2>Ore com a Palavra</h2>
-          <p>Reserve alguns minutos para fortalecer sua comunhão com Deus.</p>
-        </div>
+</footer>
 
-        <article class="featured-card">
 
-          <div class="featured-info">
-            <span class="featured-label">ORAÇÃO EM DESTAQUE</span>
-
-            <h3>O Pai Nosso</h3>
-
-            <p class="reference">Mateus 6:9–13</p>
-
-            <p>
-              A oração ensinada por Jesus Cristo, um modelo de adoração,
-              submissão, dependência e confiança no Pai.
-            </p>
-
-            <a href="flipbooks/pai-nosso.html" class="text-link">
-              Estudar esta oração →
-            </a>
-          </div>
-
-          <div class="audio-player">
-
-            <div class="audio-header">
-              <span class="audio-icon">♫</span>
-              <div>
-                <strong>Ouça a oração</strong>
-                <small>Gravação do Ministério Atalaia</small>
-              </div>
-            </div>
-
-            <audio id="mainAudio" preload="metadata">
-              <source src="audios/pai-nosso.mp3" type="audio/mpeg">
-              Seu navegador não suporta áudio.
-            </audio>
-
-            <div class="player-controls">
-
-              <button id="playButton" class="play-button" aria-label="Reproduzir áudio">
-                ▶
-              </button>
-
-              <div class="player-timeline">
-
-                <div class="time-row">
-                  <span id="currentTime">00:00</span>
-                  <span id="duration">00:00</span>
-                </div>
-
-                <input
-                  type="range"
-                  id="progressBar"
-                  min="0"
-                  max="100"
-                  value="0"
-                  aria-label="Progresso do áudio"
-                >
-
-              </div>
-
-            </div>
-
-            <div class="volume-control">
-              <span>Volume</span>
-              <input
-                type="range"
-                id="volumeBar"
-                min="0"
-                max="1"
-                step="0.01"
-                value="1"
-                aria-label="Volume"
-              >
-            </div>
-
-            <p id="audioStatus" class="audio-status">
-              Pronto para ouvir
-            </p>
-
-          </div>
-
-        </article>
-
-      </div>
-    </section>
-
-    <section class="library-section" id="biblioteca">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="eyebrow">BIBLIOTECA ESPIRITUAL</span>
-          <h2>Biblioteca de Orações</h2>
-          <p>Encontre orações organizadas por temas e referências bíblicas.</p>
-        </div>
-
-        <div class="search-area">
-          <input
-            type="search"
-            id="searchInput"
-            placeholder="Pesquisar oração, tema ou referência bíblica..."
-            aria-label="Pesquisar orações"
-          >
-        </div>
-
-        <div class="category-filters" id="categoryFilters">
-          <button class="filter-button active" data-category="Todas">
-            Todas
-          </button>
-          <button class="filter-button" data-category="Orações Fundamentais">
-            Fundamentais
-          </button>
-          <button class="filter-button" data-category="Salmos">
-            Salmos
-          </button>
-          <button class="filter-button" data-category="Batalha Espiritual">
-            Batalha Espiritual
-          </button>
-          <button class="filter-button" data-category="Vida Cristã">
-            Vida Cristã
-          </button>
-          <button class="filter-button" data-category="Igreja e Ministério">
-            Igreja e Ministério
-          </button>
-        </div>
-
-        <div class="prayer-grid" id="prayerGrid"></div>
-
-        <p id="emptyMessage" class="empty-message" hidden>
-          Nenhuma oração encontrada.
-        </p>
-
-      </div>
-    </section>
-
-    <section class="scripture-section">
-      <div class="container scripture-content">
-
-        <span class="eyebrow">PALAVRA DE DEUS</span>
-
-        <blockquote>
-          “Orai sem cessar.”
-        </blockquote>
-
-        <p>1 Tessalonicenses 5:17</p>
-
-      </div>
-    </section>
-
-    <section class="about-section" id="sobre">
-      <div class="container about-content">
-
-        <span class="eyebrow">MINISTÉRIO ATALAIA</span>
-
-        <h2>Uma vida de oração e comunhão com Deus</h2>
-
-        <p>
-          Este projeto tem como propósito incentivar a vida devocional,
-          o conhecimento das Escrituras e o desenvolvimento de uma
-          comunhão profunda com Deus por meio da oração.
-        </p>
-
-        <p class="about-motto">
-          Proclamando a Verdade. Formando Discípulos.
-        </p>
-
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <strong>MINISTÉRIO ATALAIA</strong>
-      <p>Orações Bíblicas</p>
-      <small>© 2026 — Todos os direitos reservados.</small>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>

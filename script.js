@@ -1,252 +1,289 @@
-const prayers = [
-  {
-    title: "O Pai Nosso",
-    category: "Orações Fundamentais",
-    reference: "Mateus 6:9–13",
-    description: "A oração ensinada por Jesus como modelo de comunhão com o Pai.",
-    slug: "pai-nosso"
-  },
-  {
-    title: "Oração de Consagração",
-    category: "Orações Fundamentais",
-    reference: "Romanos 12:1–2",
-    description: "Uma oração de entrega, consagração e dedicação da vida a Deus.",
-    slug: "oracao-de-consagracao"
-  },
-  {
-    title: "Oração por Sabedoria",
-    category: "Orações Fundamentais",
-    reference: "Tiago 1:5",
-    description: "Um pedido por sabedoria e direção divina nas decisões da vida.",
-    slug: "oracao-por-sabedoria"
-  },
-  {
-    title: "O Senhor é o Meu Pastor",
-    category: "Salmos",
-    reference: "Salmo 23",
-    description: "Uma oração de confiança na proteção, provisão e cuidado do Senhor.",
-    slug: "salmo-23"
-  },
-  {
-    title: "Oração de Proteção",
-    category: "Salmos",
-    reference: "Salmo 91",
-    description: "Uma declaração de confiança no esconderijo do Altíssimo.",
-    slug: "salmo-91"
-  },
-  {
-    title: "Oração da Manhã",
-    category: "Salmos",
-    reference: "Salmo 5:1–3",
-    description: "Consagre ao Senhor o início de cada dia.",
-    slug: "oracao-da-manha"
-  },
-  {
-    title: "Oração da Armadura de Deus",
-    category: "Batalha Espiritual",
-    reference: "Efésios 6:10–18",
-    description: "Uma oração fundamentada na armadura espiritual descrita por Paulo.",
-    slug: "armadura-de-deus"
-  },
-  {
-    title: "Oração por Libertação",
-    category: "Batalha Espiritual",
-    reference: "João 8:36",
-    description: "Uma oração fundamentada na liberdade que Cristo concede.",
-    slug: "oracao-por-libertacao"
-  },
-  {
-    title: "Oração pelo Fruto do Espírito",
-    category: "Vida Cristã",
-    reference: "Gálatas 5:22–23",
-    description: "Um pedido pelo desenvolvimento do caráter de Cristo em nós.",
-    slug: "fruto-do-espirito"
-  },
-  {
-    title: "Oração por Santificação",
-    category: "Vida Cristã",
-    reference: "1 Tessalonicenses 4:3",
-    description: "Uma oração por uma vida separada para Deus.",
-    slug: "oracao-por-santificacao"
-  },
-  {
-    title: "Oração pela Igreja",
-    category: "Igreja e Ministério",
-    reference: "Efésios 3:14–21",
-    description: "Uma oração pela unidade, fortalecimento e crescimento espiritual da Igreja.",
-    slug: "oracao-pela-igreja"
-  },
-  {
-    title: "Oração pelos Pastores",
-    category: "Igreja e Ministério",
-    reference: "Hebreus 13:17",
-    description: "Intercessão por aqueles que cuidam do rebanho do Senhor.",
-    slug: "oracao-pelos-pastores"
-  }
-];
 
-const prayerGrid = document.getElementById("prayerGrid");
-const searchInput = document.getElementById("searchInput");
-const filterButtons = document.querySelectorAll(".filter-button");
-const emptyMessage = document.getElementById("emptyMessage");
+document.addEventListener("DOMContentLoaded", () => {
 
-let selectedCategory = "Todas";
+  // =====================================
+  // BIBLIOTECA DE MÚSICAS INSTRUMENTAIS
+  // =====================================
 
-function renderPrayers() {
-  const searchTerm = searchInput.value
-    .trim()
-    .toLowerCase();
+  const musicTracks = [
+    {
+      name: "Adoração e Intimidade",
+      file: "audios/instrumentais/adoracao-e-intimidade.mp3"
+    },
+    {
+      name: "Piano para Oração",
+      file: "audios/instrumentais/piano-para-oracao.mp3"
+    },
+    {
+      name: "Ambiente de Consagração",
+      file: "audios/instrumentais/ambiente-de-consagracao.mp3"
+    },
+    {
+      name: "Descanso na Presença de Deus",
+      file: "audios/instrumentais/descanso-na-presenca-de-deus.mp3"
+    },
+    {
+      name: "Instrumental de Adoração",
+      file: "audios/instrumentais/instrumental-de-adoracao.mp3"
+    }
+  ];
 
-  const filteredPrayers = prayers.filter(prayer => {
-    const matchesCategory =
-      selectedCategory === "Todas" ||
-      prayer.category === selectedCategory;
+  const music = document.getElementById("background-music");
+  const musicSelect = document.getElementById("music-select");
+  const musicName = document.getElementById("music-name");
+  const musicPlay = document.getElementById("music-play");
+  const previousTrack = document.getElementById("previous-track");
+  const nextTrack = document.getElementById("next-track");
+  const musicVolume = document.getElementById("music-volume");
+  const musicRepeat = document.getElementById("music-repeat");
 
-    const searchableText = [
-      prayer.title,
-      prayer.category,
-      prayer.reference,
-      prayer.description
-    ].join(" ").toLowerCase();
+  let currentTrack = 0;
 
-    const matchesSearch = searchableText.includes(searchTerm);
+  if (
+    music &&
+    musicSelect &&
+    musicName &&
+    musicPlay &&
+    previousTrack &&
+    nextTrack &&
+    musicVolume &&
+    musicRepeat
+  ) {
 
-    return matchesCategory && matchesSearch;
-  });
+    music.volume = Number(musicVolume.value);
+    music.loop = musicRepeat.checked;
 
-  prayerGrid.innerHTML = "";
+    function loadTrack(index, autoplay = false) {
 
-  emptyMessage.hidden = filteredPrayers.length > 0;
+      currentTrack =
+        (index + musicTracks.length) % musicTracks.length;
 
-  filteredPrayers.forEach(prayer => {
-    const card = document.createElement("article");
-    card.className = "prayer-card";
+      const track = musicTracks[currentTrack];
 
-    const category = document.createElement("span");
-    category.className = "card-category";
-    category.textContent = prayer.category;
+      music.src = track.file;
+      musicName.textContent = track.name;
+      musicSelect.value = String(currentTrack);
 
-    const title = document.createElement("h3");
-    title.textContent = prayer.title;
+      music.load();
 
-    const reference = document.createElement("p");
-    reference.className = "card-reference";
-    reference.textContent = prayer.reference;
+      if (autoplay) {
+        music.play()
+          .then(() => {
+            musicPlay.textContent = "Ⅱ";
+          })
+          .catch(() => {
+            musicPlay.textContent = "▶";
+            console.error("Não foi possível reproduzir:", track.file);
+          });
+      } else {
+        musicPlay.textContent = "▶";
+      }
+    }
 
-    const description = document.createElement("p");
-    description.className = "card-description";
-    description.textContent = prayer.description;
+    musicPlay.addEventListener("click", () => {
 
-    const link = document.createElement("a");
-    link.className = "card-link";
-    link.href = `flipbooks/${prayer.slug}.html`;
-    link.textContent = "Estudar oração →";
+      if (music.paused) {
 
-    card.append(category, title, reference, description, link);
-    prayerGrid.appendChild(card);
-  });
-}
+        if (!music.src) {
+          loadTrack(currentTrack);
+        }
 
-searchInput.addEventListener("input", renderPrayers);
+        music.play()
+          .then(() => {
+            musicPlay.textContent = "Ⅱ";
+          })
+          .catch(() => {
+            musicPlay.textContent = "▶";
+            alert(
+              "Não foi possível reproduzir a música. Verifique se o arquivo existe."
+            );
+          });
 
-filterButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    filterButtons.forEach(item => {
-      item.classList.remove("active");
+      } else {
+
+        music.pause();
+        musicPlay.textContent = "▶";
+
+      }
     });
 
-    button.classList.add("active");
+    nextTrack.addEventListener("click", () => {
+      loadTrack(currentTrack + 1, true);
+    });
 
-    selectedCategory = button.dataset.category;
+    previousTrack.addEventListener("click", () => {
+      loadTrack(currentTrack - 1, true);
+    });
 
-    renderPrayers();
-  });
-});
+    musicSelect.addEventListener("change", () => {
+      loadTrack(Number(musicSelect.value), true);
+    });
 
-renderPrayers();
+    musicVolume.addEventListener("input", () => {
+      music.volume = Number(musicVolume.value);
+    });
 
-// PLAYER DE ÁUDIO
+    musicRepeat.addEventListener("change", () => {
+      music.loop = musicRepeat.checked;
+    });
 
-const audio = document.getElementById("mainAudio");
-const playButton = document.getElementById("playButton");
-const progressBar = document.getElementById("progressBar");
-const volumeBar = document.getElementById("volumeBar");
-const currentTimeDisplay = document.getElementById("currentTime");
-const durationDisplay = document.getElementById("duration");
-const audioStatus = document.getElementById("audioStatus");
+    music.addEventListener("play", () => {
+      musicPlay.textContent = "Ⅱ";
+    });
 
-function formatTime(seconds) {
-  if (!Number.isFinite(seconds)) return "00:00";
+    music.addEventListener("pause", () => {
+      musicPlay.textContent = "▶";
+    });
 
-  const minutes = Math.floor(seconds / 60);
-  const remainingSeconds = Math.floor(seconds % 60);
+    music.addEventListener("ended", () => {
 
-  return (
-    String(minutes).padStart(2, "0") +
-    ":" +
-    String(remainingSeconds).padStart(2, "0")
-  );
-}
+      if (!music.loop) {
+        loadTrack(currentTrack + 1, true);
+      }
 
-playButton.addEventListener("click", async () => {
-  if (audio.paused) {
-    try {
-      await audio.play();
-    } catch (error) {
-      audioStatus.textContent = "Não foi possível reproduzir o áudio.";
+    });
+
+    // Inicializa a primeira música sem iniciar automaticamente.
+    loadTrack(0, false);
+  }
+
+
+  // =====================================
+  // BIBLIOTECA DE ORAÇÕES
+  // =====================================
+
+  const prayerSelect = document.getElementById("prayer-select");
+  const prayerSearch = document.getElementById("prayer-search");
+  const prayerTitle = document.getElementById("prayer-title");
+  const prayerReference = document.getElementById("prayer-reference");
+  const prayerAudio = document.getElementById("prayer-audio");
+  const narrationVolume = document.getElementById("narration-volume");
+  const flipbookLink = document.getElementById("flipbook-link");
+
+  if (
+    prayerSelect &&
+    prayerTitle &&
+    prayerReference &&
+    prayerAudio &&
+    narrationVolume &&
+    flipbookLink
+  ) {
+
+    function updatePrayer() {
+
+      const option = prayerSelect.selectedOptions[0];
+
+      if (!option || !option.value) return;
+
+      const slug = option.value;
+
+      const title = option.textContent
+        .trim()
+        .replace(/^\d+\.\s*/, "");
+
+      const reference = option.dataset.ref || "Referência bíblica";
+
+      // Atualiza título e referência.
+      prayerTitle.textContent = title;
+      prayerReference.textContent = reference;
+
+      // Carrega o áudio correspondente à oração.
+      prayerAudio.pause();
+      prayerAudio.src = `audios/oracoes/${slug}.ogg`;
+      prayerAudio.load();
+
+      // Atualiza o link do flipbook.
+      flipbookLink.href = `flipbooks/${slug}.html`;
     }
-  } else {
-    audio.pause();
+
+    prayerSelect.addEventListener("change", updatePrayer);
+
+    // Volume independente da música instrumental.
+    prayerAudio.volume = Number(narrationVolume.value);
+
+    narrationVolume.addEventListener("input", () => {
+      prayerAudio.volume = Number(narrationVolume.value);
+    });
+
+
+    // =====================================
+    // PESQUISA DE ORAÇÕES
+    // =====================================
+
+    if (prayerSearch) {
+
+      function normalizeText(text) {
+
+        return text
+          .toLocaleLowerCase("pt-BR")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .trim();
+
+      }
+
+      prayerSearch.addEventListener("input", () => {
+
+        const search = normalizeText(prayerSearch.value);
+
+        const options = Array.from(prayerSelect.options);
+
+        let firstMatch = null;
+
+        options.forEach(option => {
+
+          // Mantém a opção inicial de orientação.
+          if (!option.value) {
+            option.hidden = false;
+            return;
+          }
+
+          const text = normalizeText(option.textContent);
+
+          const matches = text.includes(search);
+
+          option.hidden = !matches;
+
+          if (matches && !firstMatch) {
+            firstMatch = option;
+          }
+
+        });
+
+        if (firstMatch) {
+
+          prayerSelect.value = firstMatch.value;
+          updatePrayer();
+
+        } else if (search === "") {
+
+          // Ao apagar a pesquisa, mantém a seleção atual.
+          const selected = prayerSelect.selectedOptions[0];
+
+          if (selected && selected.value) {
+            updatePrayer();
+          }
+
+        }
+
+      });
+
+    }
+
+    // Carrega a oração inicialmente selecionada.
+    updatePrayer();
+
   }
-});
 
-audio.addEventListener("play", () => {
-  playButton.textContent = "Ⅱ";
-  playButton.setAttribute("aria-label", "Pausar áudio");
-  audioStatus.textContent = "Reproduzindo oração...";
-});
 
-audio.addEventListener("pause", () => {
-  playButton.textContent = "▶";
-  playButton.setAttribute("aria-label", "Reproduzir áudio");
+  // =====================================
+  // ANO AUTOMÁTICO NO RODAPÉ
+  // =====================================
 
-  if (!audio.ended) {
-    audioStatus.textContent = "Áudio pausado";
+  const currentYear = document.getElementById("current-year");
+
+  if (currentYear) {
+    currentYear.textContent = new Date().getFullYear();
   }
-});
 
-audio.addEventListener("loadedmetadata", () => {
-  durationDisplay.textContent = formatTime(audio.duration);
-});
-
-audio.addEventListener("timeupdate", () => {
-  currentTimeDisplay.textContent = formatTime(audio.currentTime);
-
-  if (Number.isFinite(audio.duration) && audio.duration > 0) {
-    progressBar.value =
-      (audio.currentTime / audio.duration) * 100;
-  }
-});
-
-progressBar.addEventListener("input", () => {
-  if (Number.isFinite(audio.duration) && audio.duration > 0) {
-    audio.currentTime =
-      (progressBar.value / 100) * audio.duration;
-  }
-});
-
-volumeBar.addEventListener("input", () => {
-  audio.volume = Number(volumeBar.value);
-});
-
-audio.addEventListener("ended", () => {
-  playButton.textContent = "▶";
-  playButton.setAttribute("aria-label", "Reproduzir áudio");
-  progressBar.value = 0;
-  audioStatus.textContent = "Oração concluída";
-});
-
-audio.addEventListener("error", () => {
-  audioStatus.textContent =
-    "Áudio não encontrado. Verifique o arquivo em audios/pai-nosso.mp3.";
 });
