@@ -7,20 +7,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const musicTracks = [
     {
-      name: "Adoração e Intimidade",
-      file: "audios/instrumentais/adoracao-e-intimidade.mp3"
+      name: "Poderoso Deus",
+      file: "audios/instrumentais/poderosoDeus.mp3"
     },
     {
-      name: "Piano para Oração",
-      file: "audios/instrumentais/piano-para-oracao.mp3"
+      name: "Kadosh",
+      file: "audios/instrumentais/Kadosh.mp3"
     },
     {
-      name: "Ambiente de Consagração",
-      file: "audios/instrumentais/ambiente-de-consagracao.mp3"
+      name: "Perto Quero Estar",
+      file: "audios/instrumentais/pertoQueroEstar.mp3"
     },
     {
-      name: "Descanso na Presença de Deus",
-      file: "audios/instrumentais/descanso-na-presenca-de-deus.mp3"
+      name: "Eu Entro no Santo dos Santos",
+      file: "audios/instrumentais/euEntroNoSantoDosSantos.mp3"
     },
     {
       name: "Instrumental de Adoração",
@@ -50,15 +50,24 @@ document.addEventListener("DOMContentLoaded", () => {
     musicRepeat
   ) {
 
+    // VOLUME E REPETIÇÃO INICIAIS
     music.volume = Number(musicVolume.value);
     music.loop = musicRepeat.checked;
 
+    // =====================================
+    // CARREGAR MÚSICA
+    // =====================================
+
     function loadTrack(index, autoplay = false) {
+
+      if (!musicTracks.length) return;
 
       currentTrack =
         (index + musicTracks.length) % musicTracks.length;
 
       const track = musicTracks[currentTrack];
+
+      music.pause();
 
       music.src = track.file;
       musicName.textContent = track.name;
@@ -66,46 +75,52 @@ document.addEventListener("DOMContentLoaded", () => {
 
       music.load();
 
+      musicPlay.textContent = "▶";
+
       if (autoplay) {
-        music.play()
-          .then(() => {
-            musicPlay.textContent = "Ⅱ";
-          })
-          .catch(() => {
-            musicPlay.textContent = "▶";
-            console.error("Não foi possível reproduzir:", track.file);
-          });
-      } else {
-        musicPlay.textContent = "▶";
+        playMusic();
       }
     }
 
+    // =====================================
+    // REPRODUZIR MÚSICA
+    // =====================================
+
+    function playMusic() {
+
+      music.play()
+        .then(() => {
+          musicPlay.textContent = "Ⅱ";
+        })
+        .catch(error => {
+
+          musicPlay.textContent = "▶";
+
+          console.error(
+            "Erro ao reproduzir música:",
+            error
+          );
+
+          alert(
+            "Não foi possível reproduzir a música. Verifique o nome do arquivo e o caminho da pasta."
+          );
+        });
+    }
+
+    // BOTÃO PLAY / PAUSE
     musicPlay.addEventListener("click", () => {
 
       if (music.paused) {
-
-        if (!music.src) {
-          loadTrack(currentTrack);
-        }
-
-        music.play()
-          .then(() => {
-            musicPlay.textContent = "Ⅱ";
-          })
-          .catch(() => {
-            musicPlay.textContent = "▶";
-            alert(
-              "Não foi possível reproduzir a música. Verifique se o arquivo existe."
-            );
-          });
-
+        playMusic();
       } else {
-
         music.pause();
-        musicPlay.textContent = "▶";
-
       }
+
     });
+
+    // =====================================
+    // PRÓXIMA E ANTERIOR
+    // =====================================
 
     nextTrack.addEventListener("click", () => {
       loadTrack(currentTrack + 1, true);
@@ -115,17 +130,33 @@ document.addEventListener("DOMContentLoaded", () => {
       loadTrack(currentTrack - 1, true);
     });
 
+    // =====================================
+    // SELECIONAR MÚSICA
+    // =====================================
+
     musicSelect.addEventListener("change", () => {
       loadTrack(Number(musicSelect.value), true);
     });
+
+    // =====================================
+    // CONTROLE DE VOLUME
+    // =====================================
 
     musicVolume.addEventListener("input", () => {
       music.volume = Number(musicVolume.value);
     });
 
+    // =====================================
+    // REPETIR MÚSICA
+    // =====================================
+
     musicRepeat.addEventListener("change", () => {
       music.loop = musicRepeat.checked;
     });
+
+    // =====================================
+    // EVENTOS DO REPRODUTOR
+    // =====================================
 
     music.addEventListener("play", () => {
       musicPlay.textContent = "Ⅱ";
@@ -143,8 +174,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-    // Inicializa a primeira música sem iniciar automaticamente.
+    music.addEventListener("error", () => {
+
+      console.error(
+        "Arquivo de música não encontrado ou formato incompatível:",
+        music.src
+      );
+
+      musicPlay.textContent = "▶";
+    });
+
+    // INICIALIZA A PRIMEIRA MÚSICA
     loadTrack(0, false);
+
   }
 
 
@@ -169,6 +211,10 @@ document.addEventListener("DOMContentLoaded", () => {
     flipbookLink
   ) {
 
+    // =====================================
+    // ATUALIZAR ORAÇÃO SELECIONADA
+    // =====================================
+
     function updatePrayer() {
 
       const option = prayerSelect.selectedOptions[0];
@@ -181,30 +227,96 @@ document.addEventListener("DOMContentLoaded", () => {
         .trim()
         .replace(/^\d+\.\s*/, "");
 
-      const reference = option.dataset.ref || "Referência bíblica";
+      const reference =
+        option.dataset.ref || "Referência bíblica";
 
-      // Atualiza título e referência.
+      // ATUALIZA TÍTULO
       prayerTitle.textContent = title;
+
+      // ATUALIZA REFERÊNCIA BÍBLICA
       prayerReference.textContent = reference;
 
-      // Carrega o áudio correspondente à oração.
+      // INTERROMPE A NARRAÇÃO ANTERIOR
       prayerAudio.pause();
+
+      // CARREGA O NOVO ÁUDIO OGG
       prayerAudio.src = `audios/oracoes/${slug}.ogg`;
+
       prayerAudio.load();
 
-      // Atualiza o link do flipbook.
+      // ATUALIZA O FLIPBOOK
       flipbookLink.href = `flipbooks/${slug}.html`;
     }
 
     prayerSelect.addEventListener("change", updatePrayer);
 
-    // Volume independente da música instrumental.
+    // =====================================
+    // AVANÇAR AUTOMATICAMENTE PARA A PRÓXIMA
+    // ORAÇÃO QUANDO O ÁUDIO TERMINAR
+    // =====================================
+
+    function playNextPrayer() {
+
+      const options = Array.from(prayerSelect.options)
+        .filter(option => option.value && !option.hidden);
+
+      const currentIndex = options.findIndex(
+        option => option.value === prayerSelect.value
+      );
+
+      // VERIFICA SE EXISTE UMA PRÓXIMA ORAÇÃO
+      if (
+        currentIndex === -1 ||
+        currentIndex >= options.length - 1
+      ) {
+        console.log("Todas as orações foram concluídas.");
+        return;
+      }
+
+      // SELECIONA A PRÓXIMA ORAÇÃO
+      const nextPrayer = options[currentIndex + 1];
+
+      prayerSelect.value = nextPrayer.value;
+
+      // ATUALIZA TÍTULO, REFERÊNCIA E ÁUDIO
+      updatePrayer();
+
+      // INICIA AUTOMATICAMENTE A PRÓXIMA NARRAÇÃO
+      prayerAudio.play().catch(error => {
+
+        console.error(
+          "Não foi possível iniciar a próxima oração:",
+          error
+        );
+
+      });
+    }
+
+    // EVENTO DISPARADO QUANDO A ORAÇÃO TERMINA
+    prayerAudio.addEventListener("ended", playNextPrayer);
+
+    // =====================================
+    // VOLUME DA NARRAÇÃO
+    // =====================================
+
     prayerAudio.volume = Number(narrationVolume.value);
 
     narrationVolume.addEventListener("input", () => {
       prayerAudio.volume = Number(narrationVolume.value);
     });
 
+    // =====================================
+    // ERRO NO ÁUDIO DA ORAÇÃO
+    // =====================================
+
+    prayerAudio.addEventListener("error", () => {
+
+      console.error(
+        "Áudio da oração não encontrado ou formato incompatível:",
+        prayerAudio.src
+      );
+
+    });
 
     // =====================================
     // PESQUISA DE ORAÇÕES
@@ -232,15 +344,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
         options.forEach(option => {
 
-          // Mantém a opção inicial de orientação.
           if (!option.value) {
             option.hidden = false;
             return;
           }
 
-          const text = normalizeText(option.textContent);
+          const title = normalizeText(option.textContent);
 
-          const matches = text.includes(search);
+          const reference = normalizeText(
+            option.dataset.ref || ""
+          );
+
+          const matches =
+            title.includes(search) ||
+            reference.includes(search);
 
           option.hidden = !matches;
 
@@ -255,22 +372,16 @@ document.addEventListener("DOMContentLoaded", () => {
           prayerSelect.value = firstMatch.value;
           updatePrayer();
 
-        } else if (search === "") {
-
-          // Ao apagar a pesquisa, mantém a seleção atual.
-          const selected = prayerSelect.selectedOptions[0];
-
-          if (selected && selected.value) {
-            updatePrayer();
-          }
-
         }
 
       });
 
     }
 
-    // Carrega a oração inicialmente selecionada.
+    // =====================================
+    // CARREGAR ORAÇÃO INICIAL
+    // =====================================
+
     updatePrayer();
 
   }
